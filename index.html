@@ -1,0 +1,137 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gautham Krishna B | AI and security systems builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0c0b;--ink:#efe9dc;--red:#e8432a;--p:clamp(1.2rem,5vw,6rem)}[data-theme=light]{--bg:#efe9dc;--ink:#141210;--red:#c32f18}
+*{margin:0;box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{color:var(--ink);font:clamp(1rem,.9rem + .3vw,1.2rem)/1.65 'Zen Kaku Gothic New',sans-serif;overflow-x:clip}
+h1,h2,h3,summary{font-family:'Dela Gothic One',Impact,sans-serif;font-weight:400;line-height:1.1;overflow-wrap:anywhere}a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:1px solid;border-radius:99px;padding:.5rem 1.3rem;cursor:pointer}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;gap:clamp(.7rem,2vw,2rem);padding:1rem var(--p);background:var(--bg);font-size:.9rem}nav b{margin-right:auto}nav a{text-decoration:none}nav button{border:0;padding:0}
+#hero{min-height:100svh;position:relative;display:grid;place-items:end start;padding:5rem var(--p) 3rem;overflow:hidden}
+#hero img{position:absolute;right:var(--p);top:12svh;height:76svh;width:min(48vw,61svh);object-fit:cover;filter:contrast(1.08)}
+h1{position:relative;font-size:clamp(2.6rem,11.5vw,12rem);text-transform:uppercase;mix-blend-mode:difference;color:#fff}#hero p{position:relative;max-width:36ch;background:var(--bg);padding:.5rem 0}
+section:not(#hero){padding:clamp(5rem,14vh,10rem) var(--p)}h2{font-size:clamp(2rem,6vw,6rem);margin-bottom:2.5rem}
+#about p{font-size:clamp(1.4rem,3.2vw,3rem);line-height:1.4;max-width:30ch}#about i{font-style:normal;opacity:.15;transition:opacity .3s}#about i.on{opacity:1}
+.tape{white-space:nowrap;overflow:hidden;background:var(--red);color:#fff;padding:.7rem 0;font:clamp(1.4rem,4vw,3rem) 'Dela Gothic One',Impact}.tape div{display:inline-block}
+#work{padding:0!important}.stick{padding:5rem var(--p)}#list{display:flex;flex-direction:column;gap:1.2rem}
+.card{border:1px solid;padding:2rem;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;background:var(--bg);transition:background .3s,color .3s}.card:hover{background:var(--red);color:#fff}.card h3{font-size:clamp(1.5rem,2.8vw,2.6rem)}
+@media(min-width:900px) and (min-height:600px){.stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}#list{flex-direction:row;width:max-content}.card{width:30rem;height:52vh}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2rem}.cols>*{border-top:2px solid var(--red);padding-top:1rem}
+#track{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:1px solid}.cert{padding:1.5rem 1rem 2rem 0;border-bottom:1px solid}.cert h3{font-size:1.2rem;margin-bottom:.6rem}
+.row{border-top:1px solid;padding:1.5rem 0}
+canvas.game{width:100%;height:220px;border:1px solid;touch-action:none}#mem{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.8rem 0}#mem button{height:60px;border-radius:4px}#mem .on{background:var(--red)}
+#contact{background:var(--red);color:#fff;min-height:90svh}#contact h2{font-size:clamp(2.4rem,10vw,10rem)}#contact a{display:inline-block;margin:0 2rem 1rem 0}
+#noren{position:fixed;inset:0;width:100%;height:100%;z-index:6;touch-action:none;cursor:pointer;transition:opacity .6s .7s}
+#cord{position:fixed;right:1.5rem;top:0;z-index:4;width:22px;height:130px;border:0;border-radius:0;padding:0;transition:height .35s cubic-bezier(.3,2,.5,1)}#cord:before{content:'';position:absolute;left:10px;top:0;bottom:20px;border-left:2px solid}#cord:after{content:'';position:absolute;left:1px;bottom:0;width:20px;height:20px;border-radius:50%;background:var(--red)}#cord{touch-action:none;cursor:grab;user-select:none}#cord.drag{transition:none;cursor:grabbing}
+dialog{margin:auto;width:min(92vw,420px);background:var(--bg);color:var(--ink);padding:1.5rem;text-align:center;overflow-wrap:anywhere}#orbs{height:110px;position:relative}#orbs i{position:absolute;top:30px;left:8%;width:50px;height:50px;border-radius:50%;background:var(--red);transition:.8s}#orbs i+i{left:calc(92% - 50px);background:var(--ink)}.met #orbs i{left:calc(50% - 25px);scale:1.8}
+@media(max-width:760px){nav a{display:none}#hero img{inset:4.5rem 0 auto;width:100%;height:62svh;object-position:top}#cord{right:.4rem;height:100px}}
+
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#dot,#ring{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:9;translate:-50% -50%;mix-blend-mode:difference;opacity:0}
+#dot{width:8px;height:8px;background:#fff}#ring{width:36px;height:36px;border:1.5px solid #fff;transition:width .25s,height .25s,background .25s}#ring.big{width:70px;height:70px;background:#fff}
+@media(hover:none){#dot,#ring{display:none}}
+</style></head><body><canvas id="bg" aria-hidden="true"></canvas><div id="ring"></div><div id="dot"></div>
+<canvas id="noren" role="button" tabindex="0" aria-label="Open the curtain and enter"></canvas>
+<nav><b>GKB</b><a href="#about">About</a><a href="#work">Work</a><a href="#certs">Certificates</a><a href="#contact">Contact</a><button id="th">Theme</button><button id="mute" hidden>Mute</button></nav>
+<button id="cord" aria-label="Pull to change theme"></button>
+<main><section id="hero"><img src="gautham.jpg" alt="Collage portrait of Gautham Krishna"><div><h1>Gautham<br>Krishna</h1><p>AI and security systems builder. Engineering the unknown, where intelligence, physics and secure systems meet.</p></div></section>
+<div class="tape" aria-hidden="true"><div></div></div>
+<section id="about"><p>I study AI and machine learning in Trivandrum. I want to know how intelligence emerges, how theory becomes a working machine, and what a system assumes right before it breaks.</p></section>
+<section id="work"><div class="stick"><h2>Selected work</h2><div id="list"></div></div></section>
+<section><h2>Toolkit</h2><div class="cols">
+<p><b>Programming</b><br>Python, C++, Go, JavaScript, HTML5, Bash, Flask, Django, Node.js, React, MySQL</p><p><b>AI and computation</b><br>TensorFlow, PyTorch, OpenCV, LLM security</p>
+<p><b>Security and infrastructure</b><br>Penetration testing, IAM, SIEM and SOC, network security, AWS, GCP</p><p><b>Electronics</b><br>Arduino, motor control, sensor integration</p><p><b>Tools</b><br>Git, Linux, Docker, Burp, Nmap, Metasploit</p></div></section><section id="certs"><h2>Certifications</h2><p></p><div id="track" tabindex="0"><article class="cert"><h3>Certified LLM Security Expert</h3><p>Red Team Leaders<br>July 2026</p></article><article class="cert"><h3>Cybersecurity Foundations (CORE)</h3><p>Hackviser<br>July 2026</p></article><article class="cert"><h3>Scientific Computing with Python</h3><p>freeCodeCamp<br>July 2025</p></article><article class="cert"><h3>Software Engineering Job Simulation</h3><p>Electronic Arts via Forage<br>April 2025</p></article><article class="cert"><h3>Cybersecurity Analyst Job Simulation</h3><p>Tata via Forage<br>April 2025</p></article><article class="cert"><h3>Phishing Design and Analysis Job Simulation</h3><p>Mastercard via Forage<br>April 2025</p></article><article class="cert"><h3>Malware Incident Response Job Simulation</h3><p>Telstra via Forage<br>February 2026</p></article><article class="cert"><h3>Play Store Listing Certificate</h3><p>Google Play Academy<br>April 2025</p></article></div></section><section><h2>Special skills</h2><div class="row"><h3>Secure system design</h3><p>System architecture, API gateway modelling, disaster recovery and Kafka-based event systems.</p></div><div class="row"><h3>Defence and response</h3><p>IAM, WAF, PKI, SIEM and SOC monitoring, phishing analysis and malware incident response.</p></div><div class="row"><h3>Live debugging</h3><p>Finding and fixing bugs while the system is running.</p></div><div class="row"><h3>People and design</h3><p>Communication, team management, problem solving, poster design, Canva, Power BI, Excel.</p></div></section><section><h2>Education</h2><div class="row"><h3>ACE College of Engineering, Trivandrum</h3><p>B.Tech, Artificial Intelligence and Machine Learning, first year</p></div><div class="row"><h3>Christ Nagar Higher Secondary School</h3><p>Class 12, Physics, Chemistry, Mathematics and Computer Science</p></div></section><section><h2>Bring two screens together.</h2><p>Open a link between this device and another, then bump them.</p><button id="pair">Link a second device</button></section><section id="play"><h2>Experiments</h2><div class="cols">
+<div><h3>Reaction</h3><p id="rt">Press start, wait for red, press again.</p><button id="rb">Start</button></div>
+<div><h3>Memory matrix</h3><p id="mt">Repeat the pattern.</p><div id="mem"></div><button id="ms">Start</button></div>
+<div><h3>Gravity</h3><p>Tap to add a body. It orbits the centre.</p><canvas class="game" id="g"></canvas><button id="gr">Reset</button></div></div></section>
+<section id="contact"><h2>Let’s build.</h2><a href="mailto:gkb8097@gmail.com">gkb8097@gmail.com</a><a href="https://github.com/gaut1ham">GitHub</a><a href="https://instagram.com/gaut1ham">Instagram</a></section></main>
+<dialog id="dlg"><h3>Nearby link</h3><p id="ps" aria-live="polite"></p><div id="orbs"><i></i><i></i></div><button id="bump" hidden>Bump (or tap here on both)</button><button id="close">Close</button></dialog><audio id="au" src="music.mp3" loop preload="auto"></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flip=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.theme=root.dataset.theme}catch(e){}};
+try{root.dataset.theme=localStorage.theme||'dark'}catch(e){}$('#th').onclick=flip;
+// music: first interaction the browser accepts
+const au=$('#au'),evs=['pointerdown','pointerup','touchend','keydown','wheel','scroll'];au.volume=.5;
+const start=()=>au.paused&&au.play().then(()=>{evs.forEach(e=>removeEventListener(e,start));$('#mute').hidden=false}).catch(()=>{});
+evs.forEach(e=>addEventListener(e,start,{passive:true}));$('#mute').onclick=()=>{au.muted=!au.muted;$('#mute').textContent=au.muted?'Unmute':'Mute'};
+[['Government digital infrastructure prototype','System design','A national-scale infrastructure model with SIEM and SOC monitoring, disaster recovery and a Kafka-based event system.',''],
+['RedTeam local toolkit','Python','A fully offline suite for authorised penetration testing, with no external API dependencies.',''],
+['Web security assessment lab','JavaScript','A practice environment for web application security assessment.',''],
+['Offline voting system','Python GUI','A touchscreen voting application with candidate images and live vote confirmation, used in a real school election.',''],
+['Python security scripts','Python','Port scanner, password strength checker, SHA-256 generator, file integrity checker and URL safety checker.','python-security-scripts'],
+['Defensive security','Python','Defensive simulations and secure coding practice. Educational, with no real targets.','defensive-security'],
+['Suspicious file detector','Python','Detects suspicious files.','sus-file-detector'],
+['Cyb Learn Now','HTML','A platform that turns security concepts into interactive lessons for beginners and professionals.','Cyb_Learn_NOW-itself'],
+['Network security tools','Python','A set of network security tools.','Network_Security_Tools'],
+['Arduino robotics power kit','C++, Arduino','Motor control, sensor integration and low-level hardware work for robotics.','arduino-robotics-power-kit']
+].forEach(([n,s,d,r])=>$('#list').insertAdjacentHTML('beforeend',`<article class="card"><h3>${n}</h3><p>${d}</p><p>${s}${r?` · <a href="https://github.com/gaut1ham/${r}">Repository</a>`:''}</p></article>`));
+// reaction
+let st=0,go=0,tm;$('#rb').onclick=()=>{const b=$('#rb'),o=$('#rt');if(!st){st=1;go=0;b.textContent='Wait';o.textContent='Wait for red.';tm=setTimeout(()=>{go=performance.now();b.style.background='var(--red)';b.textContent='Now'},1000+Math.random()*3000)}else{clearTimeout(tm);o.textContent=go?Math.round(performance.now()-go)+' ms':'Too early.';st=0;b.style.background='';b.textContent='Try again'}};
+// memory
+let seq=[],at=0,lock=true;const cells=[...Array(9)].map((_,i)=>{const b=document.createElement('button');b.ariaLabel='Cell '+(i+1);$('#mem').append(b);b.onclick=()=>{if(lock)return;flash(i);if(seq[at]!==i){lock=true;$('#mt').textContent=`Missed. You reached level ${seq.length}.`;seq=[]}else if(++at===seq.length){lock=true;setTimeout(next,700)}};return b});
+const flash=i=>{cells[i].classList.add('on');setTimeout(()=>cells[i].classList.remove('on'),300)};
+function next(){lock=true;at=0;seq.push(Math.random()*9|0);$('#mt').textContent='Watch level '+seq.length;seq.forEach((v,i)=>setTimeout(()=>flash(v),i*500));setTimeout(()=>{lock=false;$('#mt').textContent='Your turn.'},seq.length*500)}
+let busy;$('#ms').onclick=()=>{if(seq.length&&lock)return;seq=[];next()};
+// gravity
+const g=$('#g'),X=g.getContext('2d');let P=[];
+g.onpointerdown=e=>{const dx=e.offsetX-g.clientWidth/2,dy=e.offsetY-110,r=Math.hypot(dx,dy)||1,v=Math.sqrt(300/Math.max(r,15));P.push({x:dx,y:dy,u:-dy/r*v,v:dx/r*v})};$('#gr').onclick=()=>P=[];
+
+// noren: verlet cloth in two panels
+const c=$('#noren'),x=c.getContext('2d'),N=11,M=15;let W,H,pts,links,open=0,mx=-999,my=-999;
+function build(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];links=[];for(let s=0;s<2;s++)for(let j=0;j<M;j++)for(let i=0;i<N;i++){const px=s*W/2+i*W/2/(N-1),py=j*H*1.04/(M-1),k=pts.length;pts.push({x:px,y:py,a:px,b:py,s,i,j,h:px});if(i)links.push([k,k-1,W/2/(N-1)]);if(j)links.push([k,k-N,H*1.04/(M-1)])}}build();addEventListener('resize',()=>open||build());
+c.onpointermove=e=>{mx=e.clientX;my=e.clientY};
+const enter=()=>{if(open)return;open=performance.now();c.style.opacity=0;c.style.pointerEvents='none';start();setTimeout(()=>c.remove(),1500)};
+c.onclick=c.onkeydown=c.onwheel=c.ontouchmove=enter;
+function cloth(t){if(!c.isConnected)return;for(const p of pts){if(!p.j){if(open){const to=p.s?W-(N-1-p.i)*6:p.i*6;p.x+=(to-p.x)*.08}p.a=p.x;continue}
+const vx=(p.x-p.a)*.97,vy=(p.y-p.b)*.97;p.a=p.x;p.b=p.y;const d=Math.hypot(p.x-mx,p.y-my);p.x+=vx+(calm?0:Math.sin(t/700+p.j*.4+p.i*.5)*.12)+(d<110?(p.x-mx)/d*2:0);p.y+=vy+.5}
+for(let n=0;n<6;n++)for(const[a,b,l]of links){const p=pts[a],q=pts[b],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,f=(d-l)/d*.5;if(p.j){p.x+=dx*f;p.y+=dy*f}if(q.j){q.x-=dx*f;q.y-=dy*f}}
+x.clearRect(0,0,W,H);for(let k=0;k<pts.length;k++){const p=pts[k];if(p.i===N-1||p.j===M-1)continue;const q=pts[k+1],r=pts[k+N+1],s=pts[k+N];x.fillStyle=x.strokeStyle=`hsl(8 72% ${Math.max(18,Math.min(54,18+30*(q.x-p.x)/(W/2/(N-1))+Math.sin(p.i*1.7)*7))}%)`;x.beginPath();[p,q,r,s].forEach(v=>x.lineTo(v.x,v.y));x.fill();x.stroke()}
+if(!open){x.fillStyle='#efe9dc';x.textAlign='center';x.font=`${Math.min(W/9,90)}px 'Dela Gothic One',Impact`;x.fillText('未知',W/2,H/2);x.font='18px sans-serif';x.fillText('Tap to enter with sound',W/2,H/2+50)}}
+// scroll scenes
+const ab=$('#about p');ab.innerHTML=ab.textContent.split(' ').map(w=>`<i>${w}</i>`).join(' ');const words=[...ab.children],tape=$('.tape div'),work=$('#work'),list=$('#list'),wide=matchMedia('(min-width:900px) and (min-height:600px)');
+tape.textContent='Artificial intelligence ✦ Cybersecurity ✦ Physics ✦ Robotics ✦ '.repeat(5);
+function size(){work.style.height=wide.matches?list.scrollWidth-innerWidth+innerHeight*1.4+'px':'auto';if(!wide.matches)list.style.transform=''}size();addEventListener('resize',size);document.fonts.ready.then(size);
+function loop(t){cloth(t);const q=(innerHeight*.8-ab.getBoundingClientRect().top)/(ab.offsetHeight+innerHeight*.2);words.forEach((w,i)=>w.classList.toggle('on',calm||i<q*words.length));
+if(!calm)tape.style.transform=`translateX(${-scrollY*.4%1500}px)`;
+if(wide.matches){const r=work.getBoundingClientRect(),k=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));list.style.transform=`translateX(${-k*Math.max(0,list.scrollWidth-innerWidth+innerWidth*.1)}px)`}
+if(g.width!==g.clientWidth){g.width=g.clientWidth;g.height=220}X.clearRect(0,0,g.width,220);X.fillStyle=getComputedStyle(document.body).color;X.beginPath();X.arc(g.width/2,110,8,0,7);X.fill();
+P.forEach(p=>{const r=Math.max(Math.hypot(p.x,p.y),15),a=300/r**3;p.u-=p.x*a;p.v-=p.y*a;p.x+=p.u;p.y+=p.v;X.fillRect(g.width/2+p.x-3,107+p.y,6,6)});requestAnimationFrame(loop)}requestAnimationFrame(loop);
+(()=>{const $=s=>document.querySelector(s),d=$('#dlg'),say=t=>$('#ps').textContent=t;let peer,con,mine=0,theirs=0;
+const check=()=>{if(Math.abs(mine-theirs)<2000&&mine&&theirs){d.classList.add('met');say('Connected. Two screens, one system.');navigator.vibrate&&navigator.vibrate(200)}};
+const hit=()=>{if(!con||!con.open||Date.now()-mine<500)return;d.classList.remove('met');mine=Date.now();con.send('bump');check()};
+const motion=()=>addEventListener('devicemotion',e=>{const a=e.acceleration;if(a&&Math.hypot(a.x,a.y,a.z)>14)hit()});
+$('#bump').onclick=async()=>{try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)await DeviceMotionEvent.requestPermission()}catch(e){}hit()};motion();
+const wire=c=>{con=c;c.on('open',()=>{say('Devices linked. Tap Bump once to enable motion, then bring the phones together.');$('#bump').hidden=false});c.on('data',()=>{theirs=Date.now();check()});c.on('close',()=>{say('The other device left.');$('#bump').hidden=true})};
+function start(code){d.showModal();if(!window.Peer)return say('Linking needs an internet connection.');if(peer)return;say('Connecting');
+ const id=code||String(Math.random()).slice(2,8);peer=code?new Peer():new Peer('gkfolio-'+id);
+ peer.on('open',()=>{if(code)wire(peer.connect('gkfolio-'+code));else say('On the other device, open: '+location.origin+location.pathname+'?pair='+id)});
+ peer.on('connection',wire);peer.on('error',()=>{say('Could not link. Close this and try again.');peer.destroy();peer=null})}
+$('#pair').onclick=()=>start();$('#close').onclick=()=>d.close();
+const q=new URLSearchParams(location.search).get('pair');if(q)start(q);
+})();
+</script><script>
+(()=>{const q=s=>document.querySelector(s),cord=q('#cord'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// pull cord
+let y0=null,len=0,pulled=0;
+cord.onpointerdown=e=>{y0=e.clientY;len=cord.offsetHeight;pulled=0;cord.classList.add('drag');cord.setPointerCapture(e.pointerId)};
+cord.onpointermove=e=>{if(y0===null)return;pulled=Math.max(0,Math.min(110,e.clientY-y0));cord.style.height=len+pulled+'px'};
+const end=ok=>{if(y0===null)return;y0=null;cord.classList.remove('drag');cord.style.height='';if(ok&&pulled>35)flip()};
+cord.onpointerup=()=>end(true);cord.onpointercancel=()=>end(false);
+cord.onclick=e=>{if(pulled<6||e.detail===0)flip();pulled=0};
+// cursor with trailing ring
+const dot=q('#dot'),ring=q('#ring');let mx=0,my=0,rx=0,ry=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX;my=e.clientY;dot.style.opacity=ring.style.opacity=1;ring.classList.toggle('big',!!e.target.closest('a,button,.card,.game'))});
+// background: rising sun, perspective grid and drifting kanji, all driven by scroll
+const c=q('#bg'),x=c.getContext('2d');
+function paint(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;dot.style.transform=`translate(${mx}px,${my}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;
+const W=innerWidth,H=innerHeight,s=calm?0:scrollY;if(c.width!==W||c.height!==H){c.width=W;c.height=H}x.clearRect(0,0,W,H);
+const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--ink'),red=css.getPropertyValue('--red');
+x.globalAlpha=.2;x.fillStyle=red;x.beginPath();x.arc(W*(.5+.35*Math.sin(s/1400)),H*(.5+.3*Math.cos(s/1100)),Math.min(W,H)*.3,0,7);x.fill();
+x.globalAlpha=.13;x.strokeStyle=ink;x.beginPath();const top=H*.55;
+for(let i=-12;i<=12;i++){x.moveTo(W/2+i*W*.02,top);x.lineTo(W/2+i*W*.18,H)}
+for(let i=0;i<14;i++){const k=((i+s/220)%14)/14,y=top+(H-top)*k*k;x.moveTo(0,y);x.lineTo(W,y)}x.stroke();
+x.globalAlpha=.08;x.fillStyle=ink;x.textAlign='center';x.font=`${Math.min(W,H)*.28}px serif`;
+['知','理','守','創'].forEach((g,i)=>{const span=H*1.8,y=((i*span/4-s*.35)%span+span)%span-H*.3;x.fillText(g,W*(i%2?.82:.16),y)});
+x.globalAlpha=1;requestAnimationFrame(paint)}paint()})();
+</script></body></html>
