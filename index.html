@@ -87,7 +87,7 @@ function cloth(t){if(!c.isConnected)return;for(const p of pts){if(!p.j){if(open)
 const vx=(p.x-p.a)*.97,vy=(p.y-p.b)*.97;p.a=p.x;p.b=p.y;const d=Math.hypot(p.x-mx,p.y-my);p.x+=vx+(calm?0:Math.sin(t/700+p.j*.4+p.i*.5)*.12)+(d<110?(p.x-mx)/d*2:0);p.y+=vy+.5}
 for(let n=0;n<6;n++)for(const[a,b,l]of links){const p=pts[a],q=pts[b],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,f=(d-l)/d*.5;if(p.j){p.x+=dx*f;p.y+=dy*f}if(q.j){q.x-=dx*f;q.y-=dy*f}}
 x.clearRect(0,0,W,H);for(let k=0;k<pts.length;k++){const p=pts[k];if(p.i===N-1||p.j===M-1)continue;const q=pts[k+1],r=pts[k+N+1],s=pts[k+N];x.fillStyle=x.strokeStyle=`hsl(8 72% ${Math.max(18,Math.min(54,18+30*(q.x-p.x)/(W/2/(N-1))+Math.sin(p.i*1.7)*7))}%)`;x.beginPath();[p,q,r,s].forEach(v=>x.lineTo(v.x,v.y));x.fill();x.stroke()}
-if(!open){x.fillStyle='#efe9dc';x.textAlign='center';x.font=`${Math.min(W/9,90)}px 'Dela Gothic One',Impact`;x.fillText('未知',W/2,H/2);x.font='18px sans-serif';x.fillText('Tap to enter with sound',W/2,H/2+50)}}
+if(!open){x.fillStyle='#efe9dc';x.textAlign='center';x.font=`${Math.min(W/9,90)}px 'Dela Gothic One',Impact`;x.fillText('未知',W/2,H/2);x.font='18px sans-serif';x.fillText('Ching Chong Ding Dong!!!',W/2,H/2+50)}}
 // scroll scenes
 const ab=$('#about p');ab.innerHTML=ab.textContent.split(' ').map(w=>`<i>${w}</i>`).join(' ');const words=[...ab.children],tape=$('.tape div'),work=$('#work'),list=$('#list'),wide=matchMedia('(min-width:900px) and (min-height:600px)');
 tape.textContent='Artificial intelligence ✦ Cybersecurity ✦ Physics ✦ Robotics ✦ '.repeat(5);
